@@ -9,13 +9,7 @@ export const metadata: Metadata = {
   description: "浏览标准物质、微生物菌种与分子生物学产品，支持按名称、编号、CAS 号与品牌检索。",
 }
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>
-}) {
-  const { q = "" } = await searchParams
-
+export default function ProductsPage() {
   return (
     <>
       <Breadcrumb items={[{ label: "首页", href: "/" }, { label: "产品中心" }]} />
@@ -31,7 +25,7 @@ export default async function ProductsPage({
           <aside className="min-w-0">
             <CategorySidebar />
           </aside>
-          <ProductExplorer products={products} initialKeyword={q} />
+          <ProductExplorer products={products} />
         </div>
       </div>
     </>

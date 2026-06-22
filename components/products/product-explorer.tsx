@@ -1,6 +1,7 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { Suspense, useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { Search, PackageSearch } from "lucide-react"
 import { ProductCard } from "@/components/product-card"
 import type { Product } from "@/lib/data/products"
@@ -8,10 +9,29 @@ import type { Product } from "@/lib/data/products"
 // 产品列表 + 关键词搜索（模拟匹配：名称 / 编号 / CAS 号 / 品牌）
 export function ProductExplorer({
   products,
-  initialKeyword = "",
 }: {
   products: Product[]
-  initialKeyword?: string
+}) {
+  return (
+    <Suspense fallback={<ProductExplorerContent products={products} initialKeyword="" />}>
+      <ProductExplorerWithSearchParams products={products} />
+    </Suspense>
+  )
+}
+
+function ProductExplorerWithSearchParams({ products }: { products: Product[] }) {
+  const searchParams = useSearchParams()
+  const keywordFromUrl = searchParams.get("q") ?? ""
+
+  return <ProductExplorerContent key={keywordFromUrl} products={products} initialKeyword={keywordFromUrl} />
+}
+
+function ProductExplorerContent({
+  products,
+  initialKeyword,
+}: {
+  products: Product[]
+  initialKeyword: string
 }) {
   const [keyword, setKeyword] = useState(initialKeyword)
 
